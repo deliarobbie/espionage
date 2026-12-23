@@ -65,7 +65,7 @@ try {
     await a.locator(".pack", { hasText: title }).click();
     await b.locator(".pack[aria-pressed=true]", { hasText: title }).waitFor();
     await a.getByRole("button", { name: /Start Game/ }).click();
-    for (const p of pages) await p.getByText("Your assignment").waitFor();
+    for (const p of pages) await p.locator(".briefing h2").waitFor();
     const cards = await Promise.all(
       pages.map((p) => p.locator(".assignment img").getAttribute("src")),
     );
@@ -78,7 +78,7 @@ try {
         () => document.querySelector(".assignment img")?.naturalWidth > 0,
       );
     await b.reload();
-    await b.getByText("Your assignment").waitFor();
+    await b.locator(".briefing h2").waitFor();
     assert.equal(
       await b.locator(".assignment img").getAttribute("src"),
       cards[1],
